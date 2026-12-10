@@ -1,0 +1,83 @@
+/* Vowel Vault: a brass-and-slate vault door. No web fonts, no images, no network. */
+:root {
+  --ink: #f2ead8;
+  --muted: #b9b09a;
+  --bg: #141a24;
+  --panel: #1e2635;
+  --panel-edge: #3a465e;
+  --brass: #d8a93b;
+  --brass-dim: #8a6d24;
+  --green: #57b26a;
+  --red: #e05252;
+  --tile: #2a3448;
+  --tile-given: #39445c;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; background: var(--bg); color: var(--ink); }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  display: flex; justify-content: center; padding: 24px 16px 40px;
+}
+#app { width: 100%; max-width: 760px; }
+h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 44px; letter-spacing: 4px; margin: 8px 0 4px; color: var(--brass);
+  text-align: center;
+}
+.tagline { text-align: center; color: var(--muted); font-size: 17px; margin: 0 0 20px; }
+.panel {
+  background: var(--panel); border: 1px solid var(--panel-edge); border-radius: 14px;
+  padding: 22px 26px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+.topbar {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+  padding: 4px 4px 14px; flex-wrap: wrap;
+}
+.brand { font-family: Georgia, serif; letter-spacing: 3px; color: var(--brass); font-size: 20px; }
+.meters { display: flex; gap: 18px; align-items: baseline; font-size: 15px; color: var(--muted); }
+.meters b { color: var(--ink); }
+.key { color: var(--brass); font-size: 17px; letter-spacing: 2px; }
+.key.spent { color: #5a5346; }
+.howto { border-top: 1px solid var(--panel-edge); border-bottom: 1px solid var(--panel-edge); padding: 6px 0 10px; margin: 14px 0 20px; }
+.howto h2 { font-size: 18px; margin: 10px 0 6px; color: var(--brass); letter-spacing: 1px; }
+.howto p { font-size: 15.5px; line-height: 1.55; margin: 8px 0; color: var(--ink); }
+.howto b { color: var(--brass); }
+.big {
+  display: block; margin: 6px auto 4px; padding: 13px 30px; font-size: 18px; font-weight: 700;
+  color: #1a1405; background: var(--brass); border: none; border-radius: 10px; cursor: pointer;
+  letter-spacing: 0.5px;
+}
+.big:hover { filter: brightness(1.08); }
+.foot { text-align: center; color: var(--muted); font-size: 13.5px; margin: 14px 0 0; }
+.vaultline { text-align: center; color: var(--muted); font-size: 15px; margin: 2px 0 16px; }
+.word { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin: 6px 0 20px; }
+.tile {
+  width: 52px; height: 62px; border-radius: 9px; font-size: 30px; font-weight: 700;
+  font-family: Georgia, serif; display: inline-flex; align-items: center; justify-content: center;
+  border: 2px solid var(--panel-edge); background: var(--tile); color: var(--ink);
+}
+.tile.given { background: var(--tile-given); border-color: #4a5878; }
+.tile.blank { background: #20283a; border-style: dashed; color: var(--muted); cursor: pointer; }
+.tile.blank.selected { border-color: var(--brass); border-style: solid; box-shadow: 0 0 0 3px rgba(216, 169, 59, 0.35); color: var(--brass); }
+.tile.filled { background: #23402a; border-color: var(--green); color: #bfe8c6; cursor: pointer; }
+.tray { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+.vowel {
+  position: relative; width: 64px; height: 58px; border-radius: 10px; font-size: 26px; font-weight: 700;
+  font-family: Georgia, serif; color: #1a1405; background: var(--brass); border: none; cursor: pointer;
+}
+.vowel:hover { filter: brightness(1.08); }
+.vowel.empty { background: #4a4234; color: #8a7f68; cursor: default; }
+.vowel .count {
+  position: absolute; top: -7px; right: -7px; min-width: 22px; height: 22px; padding: 0 5px;
+  border-radius: 11px; background: var(--ink); color: #1a1405; font-size: 13px; font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center; font-family: system-ui, sans-serif;
+}
+.hint { text-align: center; color: var(--muted); font-size: 13.5px; margin: 14px 0 6px; }
+.feedback { text-align: center; font-size: 17px; min-height: 26px; margin: 10px 0 2px; }
+.feedback.good { color: #8fd6a0; }
+.feedback.bad { color: #f08a8a; }
+.feedback.info { color: var(--muted); }
+.stats { display: flex; justify-content: center; gap: 34px; flex-wrap: wrap; margin: 18px 0 22px; }
+.stats div { text-align: center; }
+.stats .num { display: block; font-size: 32px; font-weight: 700; color: var(--brass); font-family: Georgia, serif; }
+.stats .lbl { font-size: 13px; color: var(--muted); letter-spacing: 0.5px; }
